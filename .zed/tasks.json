@@ -1,0 +1,42 @@
+[
+  {
+    "label": "xtask verify",
+    "command": "cargo",
+    "args": [
+      "xtask",
+      "verify"
+    ],
+    "reveal": "always",
+    "allow_concurrent_runs": false
+  },
+  {
+    "label": "xtask arch-check",
+    "command": "cargo",
+    "args": [
+      "xtask",
+      "arch-check"
+    ],
+    "reveal": "always",
+    "allow_concurrent_runs": false
+  },
+  {
+    "label": "fmt",
+    "command": "cargo",
+    "args": [
+      "fmt",
+      "--all"
+    ],
+    "reveal": "always",
+    "allow_concurrent_runs": false
+  },
+  {
+    "label": "build release",
+    "command": "cargo",
+    "args": [
+      "build",
+      "--release"
+    ],
+    "reveal": "always",
+    "allow_concurrent_runs": false
+  }
+]
