@@ -24,7 +24,12 @@ impl DiscordHttp {
         Ok(Self { client, guild })
     }
 
-    async fn send(&self, method: Method, path: &str, body: Option<serde_json::Value>) -> Result<Response> {
+    async fn send(
+        &self,
+        method: Method,
+        path: &str,
+        body: Option<serde_json::Value>,
+    ) -> Result<Response> {
         let mut request = self.client.request(method, format!("{API}{path}"));
         if let Some(body) = body {
             request = request.json(&body);
@@ -42,9 +47,16 @@ impl DiscordHttp {
 impl DiscordGateway for DiscordHttp {
     async fn structure(&self) -> Result<Structure> {
         let guild = &self.guild;
-        let channels = self.send(Method::GET, &format!("/guilds/{guild}/channels"), None).await?;
-        let roles = self.send(Method::GET, &format!("/guilds/{guild}/roles"), None).await?;
-        Ok(Structure { channels: channels.json().await?, roles: roles.json().await? })
+        let channels = self
+            .send(Method::GET, &format!("/guilds/{guild}/channels"), None)
+            .await?;
+        let roles = self
+            .send(Method::GET, &format!("/guilds/{guild}/roles"), None)
+            .await?;
+        Ok(Structure {
+            channels: channels.json().await?,
+            roles: roles.json().await?,
+        })
     }
 
     async fn apply(&self, change: &Change) -> Result<()> {

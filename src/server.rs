@@ -36,7 +36,9 @@ impl DiscordServer {
         present(self.service.structure().await)
     }
 
-    #[tool(description = "Prepara un cambio sin aplicarlo. Muestra el plan al usuario y espera su confirmación")]
+    #[tool(
+        description = "Prepara un cambio sin aplicarlo. Muestra el plan al usuario y espera su confirmación"
+    )]
     async fn preview_change(
         &self,
         Parameters(request): Parameters<PreviewRequest>,
@@ -49,6 +51,11 @@ impl DiscordServer {
         &self,
         Parameters(request): Parameters<ApplyRequest>,
     ) -> Result<String, String> {
-        present(self.service.apply(request.plan_id).await.map(|_| "Cambio aplicado"))
+        present(
+            self.service
+                .apply(request.plan_id)
+                .await
+                .map(|_| "Cambio aplicado"),
+        )
     }
 }

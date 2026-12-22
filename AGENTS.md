@@ -29,7 +29,7 @@ Servidor MCP en Rust (stdio) para configurar un servidor de Discord desde Claude
 - Las pruebas pesadas las ejecuta Luis. No afirmar que algo funciona sin haberlo ejecutado.
 
 ## Comandos
-- `cargo fmt`
-- `cargo clippy`
-- `cargo test`
+- `cargo fmt --all`
+- `cargo xtask arch-check`: dirección de dependencias entre capas
+- `cargo xtask verify`: fmt, clippy, tests y arch-check
 - `cargo build --release`

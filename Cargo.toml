@@ -3,6 +3,9 @@ name = "discord-mcp-rs"
 version = "0.1.0"
 edition = "2024"
 
+[workspace]
+members = ["xtask"]
+
 [dependencies]
 anyhow = "1"
 async-trait = "0.1"

@@ -28,7 +28,10 @@ pub struct GuildService {
 
 impl GuildService {
     pub fn new(gateway: Arc<dyn DiscordGateway>) -> Self {
-        Self { gateway, pending: Mutex::default() }
+        Self {
+            gateway,
+            pending: Mutex::default(),
+        }
     }
 
     pub async fn structure(&self) -> Result<Structure> {
@@ -39,7 +42,11 @@ impl GuildService {
         let before = inspect(&change, &self.gateway.structure().await?)?;
         let mut pending = self.pending.lock().await;
         pending.last_id += 1;
-        let plan = Plan { id: pending.last_id, before, change };
+        let plan = Plan {
+            id: pending.last_id,
+            before,
+            change,
+        };
         pending.plans.insert(plan.id, plan.clone());
         Ok(plan)
     }
